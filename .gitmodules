@@ -1,0 +1,3 @@
+[submodule "deps/ihp-sg13"]
+	path = deps/ihp-sg13
+	url = https://github.com/circuitli/ihp-sg13.git
