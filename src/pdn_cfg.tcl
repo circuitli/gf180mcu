@@ -33,9 +33,9 @@ define_pdn_grid \
     -name stdcell_grid \
     -starts_with POWER \
     -voltage_domain CORE \
-    -pins $::env(PDN_HORIZONTAL_LAYER)
+    -pins $::env(TILE_PDN_VERTICAL_LAYER)
 
-add_pdn_stripe \
+#add_pdn_stripe \
     -grid stdcell_grid \
     -layer $::env(PDN_HORIZONTAL_LAYER) \
     -width $::env(PDN_HWIDTH) \
@@ -69,7 +69,7 @@ if { $::env(PDN_ENABLE_RAILS) == 1 } {
         -layers "$::env(PDN_RAIL_LAYER) $::env(TILE_PDN_VERTICAL_LAYER)"
 }
 
-add_pdn_connect \
+#add_pdn_connect \
     -grid stdcell_grid \
     -layers "$::env(PDN_HORIZONTAL_LAYER) $::env(TILE_PDN_VERTICAL_LAYER)" 
 
