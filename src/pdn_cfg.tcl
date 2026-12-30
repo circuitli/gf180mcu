@@ -23,6 +23,17 @@ add_global_connection -net $vdd_net -inst_pattern .* -pin_pattern {vdd|VDD|VPWR|
 add_global_connection -net $gnd_net -inst_pattern .* -pin_pattern {vss|VSS|VGND|vgnd}
 set_global_connections
 
+# --- diagnostics ---
+puts "DIAG: vdd_net=$vdd_net gnd_net=$gnd_net"
+puts "DIAG: nets: [get_nets -quiet $vdd_net] [get_nets -quiet $gnd_net]"
+set mpins [get_pins -quiet actual_design/u_c061618g2_1/*]
+puts "DIAG: macro pins: [get_full_name $mpins]..."
+foreach p $mpins {
+    set net ""
+    catch { set net [get_nets -quiet -of_objects $p] }
+    puts "DIAG: pin [get_full_name $p] -> net $net"
+}
+
 # =============================================================================
 set_voltage_domain -name CORE -power $vdd_net -ground $gnd_net
 
