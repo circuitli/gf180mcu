@@ -10,6 +10,9 @@
 # Based on librelane's default pdn_cfg.tcl.
 #source $::env(DESIGN_DIR)/extra_config.tcl
 
+set vdd_net [lindex $::env(VDD_NETS) 0]
+set gnd_net [lindex $::env(GND_NETS) 0]
+
 source $::env(SCRIPTS_DIR)/openroad/common/set_global_connections.tcl
 set_global_connections
 
@@ -17,11 +20,11 @@ set_global_connections
 # EXPLICIT TINY TAPEOUT TO IHP PDK NET BRIDGING
 # =============================================================================
 # 1. Connect standard logic cell rows to the TT Top-Level Nets
-add_global_connection -net $::env(VDD_NET) -inst_pattern .* -pin_pattern {vdd|VDD|VPWR|vpwr}
-add_global_connection -net $::env(GND_NET) -inst_pattern .* -pin_pattern {vss|VSS|VGND|vgnd}
+add_global_connection -net $vdd_net -inst_pattern .* -pin_pattern {vdd|VDD|VPWR|vpwr}
+add_global_connection -net $gnd_net -inst_pattern .* -pin_pattern {vss|VSS|VGND|vgnd}
 
 # =============================================================================
-set_voltage_domain -name CORE -power $::env(VDD_NET) -ground $::env(GND_NET) 
+set_voltage_domain -name CORE -power $vdd_net -ground $gnd_net
 
 # =========================================================================
 # STANDARD CELL POWER GRID CONFIGURATION
@@ -55,21 +58,9 @@ if { $::env(PDN_ENABLE_RAILS) == 1 } {
         -extend_to_core_ring
 
     # Connect horizontal Metal1 cell rails to the Vertical power straps (Metal4)
-    add_pdn_stripe \
-        -grid stdcell_grid \
-        -layer Metal2 \
-        -width 0.48 \
-        -pitch 12.5 \
-        -offset 6.25 \
-        -starts_with POWER
-
     add_pdn_connect \
         -grid stdcell_grid \
-        -layers "$::env(PDN_RAIL_LAYER) Metal2"      ;# M1 → M2
-
-    add_pdn_connect \
-        -grid stdcell_grid \
-        -layers "Metal2 $::env(PDN_VERTICAL_LAYER)"  ;# M2 → M4
+        -layers "$::env(PDN_RAIL_LAYER) $::env(PDN_VERTICAL_LAYER)"
 }
 
 #add_pdn_connect \
@@ -77,7 +68,7 @@ if { $::env(PDN_ENABLE_RAILS) == 1 } {
     -layers "$::env(PDN_HORIZONTAL_LAYER) $::env(PDN_VERTICAL_LAYER)" 
 
 # =========================================================================
-# SRAM MACRO POWER GRID CONNECTION
+# MACRO POWER GRID CONNECTION
 # =========================================================================
 # Configures the macro-grid routine loop to capture your macro block boundaries.
 # Steps down dynamically through the alternating parameters to reach the micro-core tracks.
