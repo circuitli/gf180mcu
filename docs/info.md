@@ -9,4 +9,4 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-This project consists of ihp-sg13cmos5l infrastructure files
+This project consists of gf180mcu infrastructure files
